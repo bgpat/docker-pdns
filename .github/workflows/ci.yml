@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - master
+      - ci-automated-tests
   pull_request:
     branches:
       - master
+  workflow_dispatch:
 
 jobs:
   unit-test:
