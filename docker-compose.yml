@@ -27,6 +27,4 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "53:53"
-      - "53:53/udp"
       - "8081:8081"
