@@ -22,6 +22,7 @@ services:
       - GMYSQL_PASSWORD=passwd
       - WEBSERVER=yes
       - WEBSERVER_PORT=8081
+      - WEBSERVER_ALLOW_FROM=0.0.0.0/0,::/0
       - SERVER_ID=localhost
       - API=yes
       - API_KEY=integration-test-key
