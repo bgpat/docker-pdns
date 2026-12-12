@@ -7,6 +7,12 @@ services:
       - MYSQL_USER=pdns
       - MYSQL_PASSWORD=passwd
       - MYSQL_RANDOM_ROOT_PASSWORD=yes
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
   pdns:
     build: .
     environment:
@@ -15,9 +21,25 @@ services:
       - GMYSQL_USER=pdns
       - GMYSQL_PASSWORD=passwd
       - WEBSERVER=yes
-    links:
-      - db
+      - WEBSERVER_PORT=8081
+      - WEBSERVER_ALLOW_FROM=0.0.0.0/0,::/0
+      - SERVER_ID=localhost
+      - API=yes
+      - API_KEY=integration-test-key
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8081/api/v1/servers/localhost', headers={'X-API-Key': 'integration-test-key'}))",
+        ]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
-      - "53:53"
-      - "53:53/udp"
-      - "8081"
+      - "8081:8081"
