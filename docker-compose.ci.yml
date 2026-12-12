@@ -1,0 +1,5 @@
+# CI overlay: GitHub Actions runners already bind host port 53.
+services:
+  pdns:
+    ports:
+      - "8081:8081"
